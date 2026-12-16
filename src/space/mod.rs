@@ -343,4 +343,26 @@ mod tests {
       }
     }
   }
+
+  #[test]
+  fn test_parse_box_issue_1() {
+    // Code based on https://github.com/cds-astro/cds-stc-rust/issues/1
+    // Should succeed (after parsing, we should add tests to reject inconsistency like ICRS and 1 dim box)
+    for text in ["Box ICRS 10 20 4 6", "Box ICRS 10 20"] {
+      match Space::parse::<VerboseError<&str>>(text) {
+        Ok((rest, space)) => {
+          println!("{text:?}: rest={rest:?} {:?}", space);
+          assert!(true);
+        }
+        Err(_) => assert!(false),
+      }
+    }
+    // Should fail
+    for text in ["Box ICRS 10 20 4", "Box ICRS 10 20 4 6 8"] {
+      match Space::parse::<VerboseError<&str>>(text) {
+        Ok(_) => assert!(false),
+        Err(_) => assert!(true),
+      }
+    }
+  }
 }

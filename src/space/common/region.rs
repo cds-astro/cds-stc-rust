@@ -4,7 +4,7 @@ use nom::{
   branch::alt,
   bytes::complete::tag_no_case,
   character::complete::multispace1,
-  combinator::{cut, map},
+  combinator::{cut, map, verify},
   multi::many_m_n,
   number::complete::double,
   sequence::preceded,
@@ -271,9 +271,13 @@ impl RegionParams for BoxParams {
   }
   fn parse<'a, E: NomErr<'a>>(input: &'a str) -> IResult<&'a str, Self, E> {
     map(
-      many_m_n(2, usize::MAX, preceded(multispace1, double)),
+      verify(
+        many_m_n(2, usize::MAX, preceded(multispace1, double)),
+        |v: &Vec<f64>| v.len() & 1 == 0,
+      ),
       |pos_and_bsize| {
-        let (pos, bsize) = pos_and_bsize.split_at(pos_and_bsize.len() >> 1);
+        let len = pos_and_bsize.len();
+        let (pos, bsize) = pos_and_bsize.split_at(len >> 1);
         Self {
           pos: pos.into(),
           bsize: bsize.into(),

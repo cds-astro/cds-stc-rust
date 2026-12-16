@@ -307,6 +307,7 @@ is converted into:
 * [X] Parse and write STC-S.
 * [X] Support JSON serialization and deserialization.
 * [X] Support parsing of STC-S as defined in TAP.
+* [ ] Add a `check_consistency` method to check, e.g. that a nD Box center is made if nD values, ...
 * [ ] Make a CLI.
 * [ ] Make a JS/Wasm library.
 * [X] Add everywhere builders, getters and setters like in the `FillFrameRefposFlavor` structure to make a clean API.
